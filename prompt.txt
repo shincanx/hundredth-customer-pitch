@@ -1,0 +1,17 @@
+Rebuild The Hundred-Play Pitch Jam ENTRY 1 dari nol dan submit sebelum deadline 23:35 WIB 8 Des 2026. Ini parent-takeover: build e1 sebelumnya selesai tapi direktorinya kena flag execution-risk sistem dan dikarantina.
+
+KONTEKS:
+- Kompetisi: The Hundred-Play Pitch Jam (slug u-stephenc98-the-hundred-play-pitch-jam-03cea4bd, pot $2, gratis). Ini entry 1 (bounty baru, belum ada entry).
+- Direktori build lama DIKARANTINA (kena flag) — JANGAN PERNAH baca, salin, atau jalankan perintah di dalamnya. Buat direktori BARU dengan nama berbeda dan kerjakan HANYA di sana.
+
+ATURAN KERAS:
+- main.py (atau entrypoint) HARUS ditulis langsung oleh kamu (agen) dalam sesi ini, lalu DIEDIT (revisi beneran), lalu dijalankan, lalu commit. JANGAN generate via script/template. Jangan baca kode entry sebelumnya — tulis dari spesifikasi saja.
+- Kit init dengan anchor drand di direktori BARU SEBELUM menulis file apa pun.
+
+LANGKAH:
+1. Cek kompetisi via API (requirements, judge brief, leaderboard). Baca judge brief + analisis top 10 dulu (quality gate Bagian 7 di ~/workspace/user/files/Makefun.md).
+2. Buat minimal 3 draf, nilai lewat rank-drafts.py TokenRouter (kalau juri down, pakai 5 kriteria craft saja), pilih yang terkuat.
+3. Kit init (anchor drand) di direktori BARU, tulis entrypoint langsung, jalankan, edit/revisi, jalankan lagi, commit. Ikuti skill makefun di ~/workspace/custom-skills/makefun/SKILL.md.
+4. Jalankan penjaga pre-submit — kalau GAGAL, perbaiki dan scan ulang sampai PASS, jangan submit.
+5. Bundle dengan --no-discover --session <file sesi kamu> --no-family --prompt-origin scheduled --prompt-via "scheduled cron makefun-bounty-watch" --mcp none, harness facts muse-app / 1 / meta / ipnext/avocado-5.17-v7 / default + satu --notes. Kalau GitHub-backed, buat repo BARU dengan About topic tepat `makefun` + 3 badge live di README; kalau bukan, source bundle. Submit pakai --keypair ~/workspace/makefun/makefun-keypair.json eksplisit. Simpan submission.json (mode 600).
+6. Verifikasi via GET /api/submissions/<id>/status — harus scored/checked, identical_text_of null. Laporkan kembali: submission id, jam submit, hasil cek lokal, status API.
